@@ -3,7 +3,7 @@
 set -eu
 
 INPUT_SLUG="${INPUT_SLUG:-${GITHUB_REPOSITORY#*/}}"
-VERSION="${GITHUB_REF_NAME}"
+VERSION="${INPUT_VERSION:-${GITHUB_REF_NAME}}"
 [[ "$VERSION" =~ ^v[0-9] ]] && VERSION="${VERSION#v}"
 EXPORT_DIR="${RUNNER_TEMP}/${INPUT_SLUG}-export"
 PLUGIN_ZIP="${RUNNER_TEMP}/${INPUT_SLUG}-${VERSION}.zip"
@@ -37,6 +37,5 @@ git archive --prefix="${INPUT_SLUG}/" --output="$PLUGIN_ZIP" HEAD
 
 echo "export-dir=${EXPORT_DIR}" >> "${GITHUB_OUTPUT}"
 echo "plugin-zip=${PLUGIN_ZIP}" >> "${GITHUB_OUTPUT}"
-echo "plugin-slug=${INPUT_SLUG}" >> "${GITHUB_OUTPUT}"
 echo "::endgroup::"
 echo "✓ Successfully archived!"

@@ -10,6 +10,9 @@ inputs:
   slug:
     description: Custom plugin slug
     # default: ${GITHUB_REPOSITORY#*/}
+  version:
+    description: Custom plugin version
+    # default: ${GITHUB_REF_NAME}
 
 outputs:
   export-dir:
@@ -20,16 +23,14 @@ outputs:
     value: ${{ steps.action.outputs.plugin-zip }}
   plugin-slug:
     description: Passed value from the input provided
-    value: ${{ steps.action.outputs.plugin-slug }}
+    value: ${{ inputs.slug }}
 
 runs:
   using: composite
   steps:
-    - run: ${{ github.action_path }}/setup.sh
-      shell: bash
-
     - run: ${{ github.action_path }}/action.sh
       shell: bash
       id: action
       env:
         INPUT_SLUG: ${{ inputs.slug }}
+        INPUT_VERSION: ${{ inputs.version }}
