@@ -11,6 +11,10 @@
     # Custom plugin slug
     # Default: ${GITHUB_REPOSITORY#*/}
     slug: ''
+
+    # Custom plugin version; a leading `v` is stripped
+    # Default: ${GITHUB_REF_NAME}
+    version: ''
 ```
 
 ### Outputs:

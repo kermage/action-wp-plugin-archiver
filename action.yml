@@ -10,6 +10,9 @@ inputs:
   slug:
     description: Custom plugin slug
     # default: ${GITHUB_REPOSITORY#*/}
+  version:
+    description: Custom plugin version
+    # default: ${GITHUB_REF_NAME}
 
 outputs:
   export-dir:
@@ -30,3 +33,4 @@ runs:
       id: action
       env:
         INPUT_SLUG: ${{ inputs.slug }}
+        INPUT_VERSION: ${{ inputs.version }}

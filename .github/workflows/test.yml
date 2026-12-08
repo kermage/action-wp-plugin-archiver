@@ -3,7 +3,7 @@ name: Actual Test
 on:
   push:
     branches:
-      - main
+      - '**'
 
 env:
   WPPA_REPOSITORY: WordPress/hello-dolly
@@ -12,6 +12,14 @@ env:
 jobs:
   action:
     runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        include:
+          - version: ''
+            expected: ${{ github.ref_name }}
+          - version: v1.2.3
+            expected: 1.2.3
 
     steps:
       - name: Checkout repository
@@ -29,8 +37,17 @@ jobs:
         id: archive
         with:
           slug: ${{ env.WPPA_SLUG }}
+          version: ${{ matrix.version }}
+
+      - name: Check version
+        env:
+          PLUGIN_ZIP: ${{ steps.archive.outputs.plugin-zip }}
+          EXPECTED_ZIP: ${{ env.WPPA_SLUG }}-${{ matrix.expected }}.zip
+        run: |
+          echo "Got: $(basename "$PLUGIN_ZIP"), want: $EXPECTED_ZIP"
+          [[ "$(basename "$PLUGIN_ZIP")" == "$EXPECTED_ZIP" ]]
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ steps.archive.outputs.plugin-slug }}
+          name: ${{ steps.archive.outputs.plugin-slug }}-${{ matrix.expected }}
           path: ${{ steps.archive.outputs.export-dir }}
